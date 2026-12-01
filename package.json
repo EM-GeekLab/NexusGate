@@ -12,6 +12,9 @@
     "protobufjs",
     "sharp"
   ],
+  "overrides": {
+    "katex": "^0.18.2"
+  },
   "dependencies": {
     "turbo": "^2.11.2"
   },

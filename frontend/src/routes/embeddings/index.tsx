@@ -1,6 +1,5 @@
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { zodValidator } from '@tanstack/zod-adapter'
 import { z } from 'zod'
 
 import { api } from '@/lib/api'
@@ -13,8 +12,8 @@ import type { EmbeddingRequest } from '@/pages/embeddings/columns'
 import { EmbeddingsDataTable } from '@/pages/embeddings/data-table'
 
 const embeddingsSearchSchema = z.object({
-  page: z.number().catch(1),
-  pageSize: z.number().catch(20),
+  page: z.number().catch(1).default(1),
+  pageSize: z.number().catch(20).default(20),
   apiKeyId: z.number().optional(),
   modelId: z.number().optional(),
   model: z.string().optional(),
@@ -41,7 +40,7 @@ const embeddingsQueryOptions = ({ page, pageSize, apiKeyId, modelId, model }: Em
   })
 
 export const Route = createFileRoute('/embeddings/')({
-  validateSearch: zodValidator(embeddingsSearchSchema),
+  validateSearch: embeddingsSearchSchema,
   loaderDeps: ({ search: { page, pageSize, apiKeyId, modelId, model } }) => ({
     page,
     pageSize,

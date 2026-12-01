@@ -2,26 +2,23 @@ import { z } from "zod";
 
 export const PRODUCTION = process.env.NODE_ENV?.toLowerCase() === "production";
 
-function env<TSchema extends z.ZodSchema, TValue = z.infer<TSchema>>(
+function env<TSchema extends z.ZodType>(
   name: string,
   schema: TSchema,
   defaultValue: string | undefined = undefined,
-): TValue {
+): z.output<TSchema> {
   const envName = name.replaceAll(/[^A-Za-z0-9_]/g, "_").toUpperCase();
   const envValue = process.env[envName] ?? defaultValue;
   const parsed = schema.safeParse(envValue);
   if (parsed.success) {
-    return parsed.data as TValue;
+    return parsed.data;
   }
   throw new Error(
     `Environment variable ${envName} is not valid: ${JSON.stringify(parsed.error)}`,
   );
 }
 
-function zBoolean(): z.ZodPipeline<
-  z.ZodEffects<z.ZodOptional<z.ZodString>, boolean, string | undefined>,
-  z.ZodBoolean
-> {
+function zBoolean() {
   return z
     .string()
     .optional()
@@ -44,16 +41,7 @@ function zBoolean(): z.ZodPipeline<
     .pipe(z.boolean());
 }
 
-function zObject<TSchema extends z.ZodSchema>(
-  schema: TSchema,
-): z.ZodPipeline<
-  z.ZodEffects<
-    z.ZodOptional<z.ZodString>,
-    z.infer<TSchema>,
-    string | undefined
-  >,
-  TSchema
-> {
+function zObject<TSchema extends z.ZodType>(schema: TSchema) {
   return z
     .string()
     .optional()
@@ -78,12 +66,12 @@ export const ADMIN_SUPER_SECRET = env(
 export const ALLOWED_ORIGINS = env("allowed origins", z.coerce.string(), "*");
 export const DATABASE_URL = env(
   "database url",
-  z.coerce.string().url(),
+  z.url(),
   "postgres://localhost:5432",
 );
 export const REDIS_URL = env(
   "redis url",
-  z.coerce.string().url(),
+  z.url(),
   "redis://localhost:6379",
 );
 export const DEFAULT_RATE_LIMIT = env(

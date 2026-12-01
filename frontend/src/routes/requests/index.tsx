@@ -1,6 +1,5 @@
 import { queryOptions, useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { zodValidator } from '@tanstack/zod-adapter'
 import { z } from 'zod'
 
 import { api } from '@/lib/api'
@@ -16,14 +15,14 @@ import { AggregationResults } from '@/pages/search/aggregation-results'
 import { getTimeRangeISO, type TimeRangePreset } from '@/pages/search/time-range-picker'
 
 const requestsSearchSchema = z.object({
-  page: z.number().catch(1),
-  pageSize: z.number().catch(20),
+  page: z.number().catch(1).default(1),
+  pageSize: z.number().catch(20).default(20),
   apiKeyId: z.number().optional(),
   upstreamId: z.number().optional(),
   model: z.string().optional(),
   selectedRequestId: z.number().optional(),
   q: z.string().optional(),
-  range: z.enum(['15m', '1h', '4h', '12h', '24h', '7d', '30d']).catch('24h'),
+  range: z.enum(['15m', '1h', '4h', '12h', '24h', '7d', '30d']).catch('24h').default('24h'),
 })
 
 type RequestsSearchSchema = z.infer<typeof requestsSearchSchema>
@@ -46,7 +45,7 @@ const requestsQueryOptions = ({ page, pageSize, apiKeyId, upstreamId, model }: R
   })
 
 export const Route = createFileRoute('/requests/')({
-  validateSearch: zodValidator(requestsSearchSchema),
+  validateSearch: requestsSearchSchema,
   loaderDeps: ({ search: { page, pageSize, apiKeyId, upstreamId, model, q } }) => ({
     page,
     pageSize,

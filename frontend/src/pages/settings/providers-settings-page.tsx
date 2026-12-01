@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { formatDistanceToNow } from 'date-fns'
 import { BoxesIcon, PencilIcon, PlusIcon, XIcon } from 'lucide-react'
@@ -43,7 +43,7 @@ export function ProvidersSettingsPage({ data }: { data: Provider[] }) {
   const queryClient = useQueryClient()
 
   const form = useForm<ProviderFormValues>({
-    resolver: zodResolver(providerSchema),
+    resolver: standardSchemaResolver(providerSchema),
     defaultValues: {
       name: '',
       type: 'openai',

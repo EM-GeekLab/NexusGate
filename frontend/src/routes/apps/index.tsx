@@ -1,6 +1,5 @@
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { zodValidator } from '@tanstack/zod-adapter'
 import { z } from 'zod'
 
 import { api } from '@/lib/api'
@@ -25,7 +24,7 @@ const apiKeysSearchSchema = z.object({
 })
 
 export const Route = createFileRoute('/apps/')({
-  validateSearch: zodValidator(apiKeysSearchSchema),
+  validateSearch: apiKeysSearchSchema,
   loaderDeps: ({ search: { includeRevoked } }) => ({ includeRevoked }),
   loader: ({ deps: { includeRevoked } }) => queryClient.ensureQueryData(apiKeysQueryOptions({ includeRevoked })),
   component: RouteComponent,

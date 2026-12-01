@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { addDays, format } from 'date-fns'
 import { CalendarIcon, PlusIcon } from 'lucide-react'
@@ -91,7 +91,7 @@ function AddKeyForm({ onSubmitSuccessful }: { onSubmitSuccessful: (key: string) 
   })
 
   const form = useForm<AddKeySchema>({
-    resolver: zodResolver(addKeySchema),
+    resolver: standardSchemaResolver(addKeySchema),
     defaultValues: { comment: '' },
   })
 

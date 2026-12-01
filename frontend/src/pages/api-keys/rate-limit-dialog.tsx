@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -53,7 +53,7 @@ export function RateLimitDialog({ apiKey, open, onOpenChange }: RateLimitDialogP
   })
 
   const form = useForm<RateLimitFormValues>({
-    resolver: zodResolver(rateLimitSchema),
+    resolver: standardSchemaResolver(rateLimitSchema),
     defaultValues: {
       rpmLimit: apiKey.rpmLimit,
       tpmLimit: apiKey.tpmLimit,

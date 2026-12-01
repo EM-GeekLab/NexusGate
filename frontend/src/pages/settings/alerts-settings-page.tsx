@@ -1,4 +1,4 @@
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { formatDistanceToNow } from 'date-fns'
 import {
@@ -305,7 +305,7 @@ function ChannelsTab({ channels, grafanaConnected }: { channels: AlertChannel[];
   })
 
   const form = useForm<ChannelFormValues>({
-    resolver: zodResolver(channelSchema),
+    resolver: standardSchemaResolver(channelSchema),
     defaultValues: {
       name: '',
       type: 'webhook',
@@ -714,7 +714,7 @@ function RulesTab({
   })
 
   const form = useForm<RuleFormValues>({
-    resolver: zodResolver(ruleSchema),
+    resolver: standardSchemaResolver(ruleSchema),
     defaultValues: {
       name: '',
       type: 'error_rate',

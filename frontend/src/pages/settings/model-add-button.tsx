@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PlusIcon, RefreshCwIcon } from 'lucide-react'
 import { useForm } from 'react-hook-form'
@@ -42,7 +42,7 @@ export function ModelAddButton({ providerId, size = 'sm', ...props }: ModelAddBu
   const queryClient = useQueryClient()
 
   const form = useForm<ModelFormValues>({
-    resolver: zodResolver(modelSchema),
+    resolver: standardSchemaResolver(modelSchema),
     defaultValues: {
       systemName: '',
       remoteId: '',

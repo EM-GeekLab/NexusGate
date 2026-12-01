@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -53,7 +53,7 @@ export function ProviderEditDialog({ provider, open, onOpenChange }: ProviderEdi
   const queryClient = useQueryClient()
 
   const form = useForm<ProviderFormValues>({
-    resolver: zodResolver(providerSchema),
+    resolver: standardSchemaResolver(providerSchema),
     defaultValues: {
       name: provider.name,
       type: provider.type as ProviderType | undefined,

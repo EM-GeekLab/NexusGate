@@ -1,4 +1,4 @@
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -42,7 +42,7 @@ export function ModelEditDialog({ model, open, onOpenChange }: ModelEditDialogPr
   const queryClient = useQueryClient()
 
   const form = useForm<ModelFormValues>({
-    resolver: zodResolver(modelSchema),
+    resolver: standardSchemaResolver(modelSchema),
     defaultValues: {
       systemName: model.systemName,
       remoteId: model.remoteId ?? '',

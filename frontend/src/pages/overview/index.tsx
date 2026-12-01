@@ -60,7 +60,7 @@ export function OverviewPage() {
   const { t } = useTranslation()
   const isMobile = useIsMobile()
   const { range, view } = DashboardIndexRoute.useSearch()
-  const navigate = useNavigate()
+  const navigate = useNavigate({ from: DashboardIndexRoute.fullPath })
   const { data: dashboardsData } = useGrafanaDashboards()
 
   const dashboards = useMemo(() => dashboardsData?.dashboards ?? [], [dashboardsData?.dashboards])

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { standardSchemaResolver } from '@hookform/resolvers/standard-schema'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { formatDistanceToNow } from 'date-fns'
 import { CheckCircle2Icon, CircleDashedIcon, PlusIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
@@ -79,7 +79,7 @@ function ConnectionCard({ connection }: { connection: GrafanaConnectionResponse 
   const [isTesting, setIsTesting] = useState(false)
 
   const form = useForm<ConnectionFormValues>({
-    resolver: zodResolver(connectionSchema),
+    resolver: standardSchemaResolver(connectionSchema),
     defaultValues: {
       apiUrl: connection.apiUrl ?? '',
       authToken: '',
@@ -261,7 +261,7 @@ function DashboardsCard({ dashboards, envOverride }: { dashboards: GrafanaDashbo
   const queryClient = useQueryClient()
 
   const form = useForm<DashboardsFormValues>({
-    resolver: zodResolver(dashboardsFormSchema),
+    resolver: standardSchemaResolver(dashboardsFormSchema),
     defaultValues: {
       dashboards: dashboards.length > 0 ? dashboards : [],
     },
